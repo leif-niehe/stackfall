@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d1a">
+  <meta name="description" content="A free, ad-free falling-block puzzle game made for phones.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Stackfall">
+  <title>Stackfall</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header id="hud">
+      <button id="holdBox" class="piece-box" type="button" aria-label="Hold piece">
+        <span class="label">HOLD</span>
+        <canvas id="holdCanvas"></canvas>
+      </button>
+
+      <div id="stats">
+        <div class="stat">
+          <span class="label">SCORE</span>
+          <span id="score" class="value big">0</span>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><span class="label">LEVEL</span><span id="level" class="value">1</span></div>
+          <div class="stat"><span class="label">LINES</span><span id="lines" class="value">0</span></div>
+        </div>
+      </div>
+
+      <div id="nextBox" class="piece-box">
+        <span class="label">NEXT</span>
+        <canvas id="nextCanvas"></canvas>
+      </div>
+
+      <button id="pauseBtn" type="button" aria-label="Pause">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+      </button>
+    </header>
+
+    <main id="playfield">
+      <canvas id="board"></canvas>
+      <div id="toast" aria-live="polite"></div>
+    </main>
+
+    <!-- Start screen -->
+    <section id="startScreen" class="overlay visible">
+      <div class="panel">
+        <h1 class="title">STACK<span>FALL</span></h1>
+        <p class="best">Best: <span id="bestStart">0</span></p>
+        <div class="controls-guide"></div>
+        <button id="playBtn" class="btn primary" type="button">Play</button>
+        <button id="installBtn" class="btn ghost hidden" type="button">Install app</button>
+        <p id="installHint" class="hint hidden">Tip: in your browser menu, choose <b>Add to Home screen</b> to play full screen.</p>
+      </div>
+    </section>
+
+    <!-- Pause screen -->
+    <section id="pauseScreen" class="overlay">
+      <div class="panel">
+        <h2>Paused</h2>
+        <button id="resumeBtn" class="btn primary" type="button">Resume</button>
+        <button id="restartBtn" class="btn" type="button">Restart</button>
+        <button id="vibeBtn" class="btn ghost" type="button">Vibration: On</button>
+        <div class="controls-guide"></div>
+      </div>
+    </section>
+
+    <!-- Game over screen -->
+    <section id="overScreen" class="overlay">
+      <div class="panel">
+        <h2>Game over</h2>
+        <p id="newBest" class="new-best hidden">New best!</p>
+        <div class="final">
+          <div><span class="label">SCORE</span><span id="finalScore" class="value big">0</span></div>
+          <div class="stat-row">
+            <div><span class="label">LEVEL</span><span id="finalLevel" class="value">1</span></div>
+            <div><span class="label">LINES</span><span id="finalLines" class="value">0</span></div>
+            <div><span class="label">BEST</span><span id="finalBest" class="value">0</span></div>
+          </div>
+        </div>
+        <button id="againBtn" class="btn primary" type="button">Play again</button>
+      </div>
+    </section>
+  </div>
+
+  <template id="controlsTemplate">
+    <ul>
+      <li><span class="g">Tap</span><span>Rotate</span></li>
+      <li><span class="g">Drag ← →</span><span>Move</span></li>
+      <li><span class="g">Drag ↓</span><span>Move down</span></li>
+      <li><span class="g">Flick ↓</span><span>Drop instantly</span></li>
+      <li><span class="g">Flick ↑</span><span>Hold (or tap HOLD)</span></li>
+    </ul>
+  </template>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -110,6 +110,16 @@ const store = {
 let best = store.get('best', 0);
 let vibrationOn = store.get('vibration', true);
 
+// Difficulty only changes the starting speed: the game begins at a higher
+// level and keeps speeding up from there.
+const DIFFICULTIES = {
+  easy:   { label: 'Easy',   startLevel: 1 },
+  medium: { label: 'Medium', startLevel: 4 },
+  hard:   { label: 'Hard',   startLevel: 7 },
+};
+let difficulty = store.get('difficulty', 'easy');
+if (!DIFFICULTIES[difficulty]) difficulty = 'easy';
+
 function haptic(ms) {
   if (vibrationOn && navigator.vibrate) navigator.vibrate(ms);
 }
@@ -123,7 +133,7 @@ let pieceId = 0;              // increases with every new piece
 let queue;                    // upcoming pieces
 let holdType;
 let holdUsed;
-let score, lines, level, combo, backToBack;
+let score, lines, level, startLevel, combo, backToBack;
 let gravityTimer, lockTimer, lockResets, lowestY;
 let clearingRows = [];
 let clearTimer = 0;
@@ -137,7 +147,8 @@ function newGame() {
   holdUsed = false;
   score = 0;
   lines = 0;
-  level = 1;
+  startLevel = DIFFICULTIES[difficulty].startLevel;
+  level = startLevel;
   combo = -1;
   backToBack = false;
   clearingRows = [];
@@ -340,7 +351,7 @@ function scoreLines(n) {
 
   score += points;
   lines += n;
-  const newLevel = Math.floor(lines / LINES_PER_LEVEL) + 1;
+  const newLevel = startLevel + Math.floor(lines / LINES_PER_LEVEL);
   if (newLevel > level) {
     level = newLevel;
     messages.push('Level ' + level);
@@ -857,6 +868,43 @@ function updateVibeButton() {
 
 $('playBtn').addEventListener('click', newGame);
 $('againBtn').addEventListener('click', newGame);
+
+// Easy / Medium / Hard picker, shown on the start and game-over screens.
+function renderDifficulty() {
+  for (const el of document.querySelectorAll('.difficulty')) {
+    for (const btn of el.querySelectorAll('button')) {
+      const on = btn.dataset.d === difficulty;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-checked', on);
+    }
+    el.querySelector('.caption').textContent =
+      'Starts at level ' + DIFFICULTIES[difficulty].startLevel;
+  }
+}
+
+for (const el of document.querySelectorAll('.difficulty')) {
+  const seg = document.createElement('div');
+  seg.className = 'seg';
+  seg.setAttribute('role', 'radiogroup');
+  seg.setAttribute('aria-label', 'Difficulty');
+  for (const [key, d] of Object.entries(DIFFICULTIES)) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.dataset.d = key;
+    btn.setAttribute('role', 'radio');
+    btn.textContent = d.label;
+    btn.addEventListener('click', () => {
+      difficulty = key;
+      store.set('difficulty', difficulty);
+      renderDifficulty();
+    });
+    seg.appendChild(btn);
+  }
+  const caption = document.createElement('p');
+  caption.className = 'caption';
+  el.append(seg, caption);
+}
+renderDifficulty();
 $('resumeBtn').addEventListener('click', resume);
 $('restartBtn').addEventListener('click', newGame);
 $('pauseBtn').addEventListener('click', pause);

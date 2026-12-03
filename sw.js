@@ -1,7 +1,7 @@
 // Service worker: keeps a copy of the game on the phone so it opens
 // instantly and works without internet. When you change the game,
 // bump VERSION so phones pick up the new files.
-const VERSION = 'stackfall-v2';
+const VERSION = 'stackfall-v3';
 const FILES = [
   './',
   'index.html',

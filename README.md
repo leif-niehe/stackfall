@@ -18,6 +18,15 @@ pieces fall faster. The game ends when the stack reaches the top.
 | Flick up, or tap HOLD | C or Shift | Save the piece for later |
 | Pause button | P or Esc | Pause |
 
+Pick a difficulty on the start screen. It only changes how fast the game
+starts; it speeds up from there as usual.
+
+| Difficulty | Starts at | Falling speed at start |
+|---|---|---|
+| Easy | Level 1 | 1 row per second |
+| Medium | Level 4 | about 2× faster |
+| Hard | Level 7 | about 5× faster |
+
 The outline at the bottom shows where the piece will land. NEXT shows the
 next three pieces.
 

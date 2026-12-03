@@ -39,6 +39,10 @@ Open the game's web address on your phone, then:
 
 - **Android (Chrome):** tap **Install app** on the start screen, or the ⋮ menu → **Add to Home screen**.
 - **iPhone (Safari):** tap the Share button → **Add to Home Screen**.
+  Vibration isn't available on iPhone, so that setting is hidden there.
+
+Installed copies update themselves: the app checks for a new version each
+time it opens and switches to it on the start screen.
 
 ## Files
 

@@ -892,12 +892,34 @@ $('installBtn').addEventListener('click', async () => {
   $('installBtn').classList.add('hidden');
 });
 
+// iPhones and iPads (newer iPads report themselves as a Mac with touch).
+const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent)
+  || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
 if (!standalone && matchMedia('(pointer: coarse)').matches) {
+  $('installHint').innerHTML = isApple
+    ? 'Tip: tap the Share button <b>&#x2191;&#xFE0E;</b>, then <b>Add to Home Screen</b> to play full screen.'
+    : 'Tip: in the browser menu <b>&#x22EE;</b>, choose <b>Add to Home screen</b> to play full screen.';
   $('installHint').classList.remove('hidden');
 }
 
+// Phones that can't vibrate from a web page (all iPhones) don't get the setting.
+if (!('vibrate' in navigator)) $('vibeBtn').classList.add('hidden');
+
+// Offline copy and automatic updates. When a new version has been
+// downloaded, the app reloads itself if you're not in the middle of a game;
+// otherwise you get it the next time you open the app.
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+  const hadVersion = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hadVersion && state === 'menu') location.reload();
+  });
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    // Look for updates again whenever the app comes back to the screen.
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) reg.update().catch(() => {});
+    });
+  }).catch(() => {});
 }
 
 // ---------- Start ----------

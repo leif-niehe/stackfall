@@ -1,7 +1,7 @@
 // Service worker: keeps a copy of the game on the phone so it opens
 // instantly and works without internet. When you change the game,
 // bump VERSION so phones pick up the new files.
-const VERSION = 'stackfall-v1';
+const VERSION = 'stackfall-v2';
 const FILES = [
   './',
   'index.html',
@@ -15,7 +15,10 @@ const FILES = [
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(VERSION).then(cache => cache.addAll(FILES)));
+  // 'reload' skips the browser's own short-term cache, so a new version
+  // really saves the new files.
+  event.waitUntil(caches.open(VERSION).then(cache =>
+    cache.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))));
   self.skipWaiting();
 });
 
